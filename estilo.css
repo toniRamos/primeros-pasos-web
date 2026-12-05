@@ -1,0 +1,119 @@
+/* Mismos colores, letra y formas que la app Primeros Pasos (src/estilo.ts). */
+@font-face { font-family: 'Nunito'; font-weight: 400; font-display: swap; src: url('fuentes/Nunito_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Nunito'; font-weight: 700; font-display: swap; src: url('fuentes/Nunito_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url('fuentes/Nunito_800ExtraBold.ttf') format('truetype'); }
+
+:root {
+  --fondo: #FFF8F1;
+  --tarjeta: #FFFFFF;
+  --texto: #3B3355;
+  --texto-suave: #766E8A;
+  --principal: #7A5FB0;
+  --principal-suave: #EFE8FB;
+  --aviso: #B7582A;
+  --aviso-suave: #FFE8D8;
+  --borde: #EFE6EE;
+  --menta: #D3F0E5;
+  --menta-fuerte: #4FA287;
+  --vainilla: #FFF0C2;
+  --rosa: #F9D3DC;
+  --cielo: #D9EBFB;
+  --radio-m: 20px;
+  --radio-l: 28px;
+  --sombra: 0 6px 16px rgba(122, 95, 176, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.cabecera {
+  background: var(--fondo-cabecera, var(--principal-suave));
+  border-radius: 0 0 var(--radio-l) var(--radio-l);
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+.cabecera.vainilla { --fondo-cabecera: var(--vainilla); }
+.cabecera.cielo { --fondo-cabecera: var(--cielo); }
+
+.logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--tarjeta);
+  box-shadow: var(--sombra);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.logo img { width: 84px; height: 84px; }
+
+.marca { display: block; margin-top: 10px; font-weight: 800; color: var(--principal); font-size: 15px; letter-spacing: 0.02em; text-decoration: none; }
+
+h1 { font-weight: 800; font-size: 30px; line-height: 1.2; margin: 8px 0 4px; }
+.cabecera p { color: var(--texto-suave); margin: 0 auto; max-width: 34em; }
+
+main { max-width: 720px; margin: -20px auto 0; padding: 0 16px 40px; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+h2 { font-weight: 800; font-size: 20px; margin: 0 0 8px; }
+h3 { font-weight: 700; font-size: 17px; margin: 18px 0 4px; }
+.tarjeta > :last-child { margin-bottom: 0; }
+p { margin: 0 0 10px; }
+ul { padding-left: 1.2em; margin: 0 0 10px; }
+li { margin-bottom: 4px; }
+li::marker { color: var(--menta-fuerte); }
+
+a { color: var(--principal); font-weight: 700; }
+
+.resumen { background: var(--menta); box-shadow: none; }
+.importante { background: var(--aviso-suave); box-shadow: none; }
+.importante h2 { color: var(--aviso); }
+
+details { border-top: 1px solid var(--borde); padding: 12px 0; }
+details:first-of-type { border-top: none; padding-top: 0; }
+summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '›'; color: var(--principal); font-weight: 800; transform: rotate(90deg); transition: transform .2s; }
+details[open] summary::after { transform: rotate(-90deg); }
+details p { margin-top: 8px; color: var(--texto); }
+
+.enlaces { display: grid; gap: 12px; }
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--tarjeta);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra);
+  padding: 18px 22px;
+  text-decoration: none;
+  color: var(--texto);
+}
+.boton strong { display: block; font-weight: 800; font-size: 18px; }
+.boton span { color: var(--texto-suave); font-weight: 400; font-size: 15px; }
+.boton::after { content: '›'; color: var(--principal); font-size: 26px; font-weight: 800; }
+.boton.rosa { background: var(--rosa); box-shadow: none; }
+.boton.cielo { background: var(--cielo); box-shadow: none; }
+
+.fecha { color: var(--texto-suave); font-size: 15px; }
+
+footer { text-align: center; color: var(--texto-suave); font-size: 14px; padding: 8px 16px 32px; }
+footer a { font-weight: 700; }
